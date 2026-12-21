@@ -1,10 +1,4 @@
 :root {
-  --main-peach: #ffd5b5;
-  --dark-peach: #ffb07c;
-  --soft-cream: #fff5ed;
-  --warm-sand: #f8ede3;
-  --form-peach: #ffe6d8;
-  --text-dark: #333333;
   --border-radius: 20px;
   --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
@@ -21,23 +15,6 @@ body {
   align-items: center;
   padding: 50px 15px;
   color: var(--text-dark);
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 245, 237, 0.6);
-  backdrop-filter: blur(3px);
-  z-index: 0;
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
 }
 
 .form-wrapper {

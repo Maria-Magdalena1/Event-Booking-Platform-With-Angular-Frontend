@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg peachy-navbar">
   <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/">CreatedEventsProfile Booking</a>
+    <a class="navbar-brand" routerLink="/">Event Booking</a>
 
     <button
       class="navbar-toggler"
@@ -15,36 +15,57 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/home">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/events">Events</a>
-        </li>
-
-        @if (authService.isAuthenticated()) {
+      @if (isLoginPage()) {
+        <ul class="navbar-nav ms-auto">
           <li class="nav-item">
-            <a class="nav-link" routerLink="/user/profile">Profile</a>
+            <a class="nav-link" routerLink="/register">Register</a>
           </li>
-        }
-      </ul>
-
-      <ul class="navbar-nav">
-        @if (!authService.isAuthenticated()) {
+        </ul>
+      } @else if (isRegisterPage()) {
+        <ul class="navbar-nav ms-auto">
           <li class="nav-item">
             <a class="nav-link" routerLink="/login">Login</a>
           </li>
-        }
-
-        @if (authService.isAuthenticated()) {
+        </ul>
+      } @else {
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <button class="nav-link logout" (click)="logout()" style="cursor: pointer">
-              Logout
-            </button>
+            <a class="nav-link" routerLink="/home">Home</a>
           </li>
-        }
-      </ul>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/events">Events</a>
+          </li>
+
+          @if (authService.isAuthenticated()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/user/profile">Profile</a>
+            </li>
+          }
+        </ul>
+
+        <!-- v home ne moje da se vliza ako ne si se lognal !!!!!!!-->
+        <ul class="navbar-nav">
+          @if (authService.isAuthenticated() && isEventsPage()) {
+            <li class="nav-item me-3">
+              <a routerLink="/events/add-event" class="add-btn"> + Add Event </a>
+            </li>
+          }
+
+          @if (!authService.isAuthenticated()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/login">Login</a>
+            </li>
+          }
+
+          @if (authService.isAuthenticated()) {
+            <li class="nav-item">
+              <button class="nav-link logout" (click)="logout()" style="cursor: pointer">
+                Logout
+              </button>
+            </li>
+          }
+        </ul>
+      }
     </div>
   </div>
 </nav>

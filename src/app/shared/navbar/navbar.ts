@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, isActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -32,4 +32,16 @@ export class Navbar implements OnInit {
       },
     });
   }
+
+  public isLoginPage = isActive('/login', this.router, {
+    paths: 'exact',
+  });
+
+  public isRegisterPage = isActive('/register', this.router, {
+    paths: 'exact',
+  });
+
+  public isEventsPage = isActive('/events', this.router, {
+    paths: 'exact',
+  });
 }
