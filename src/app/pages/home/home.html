@@ -3,7 +3,9 @@
   <p class="lead">Plan, host, and enjoy unforgettable events with ease.</p>
   <div class="d-flex justify-content-center gap-3 mt-3">
     <a class="btn btn-lg btn-primary flex-fill" routerLink="/events">Browse Events</a>
-    <a routerLink="/events/add" class="btn btn-lg btn-outline-primary flex-fill">Create Event</a>
+    <a routerLink="/events/add-event" class="btn btn-lg btn-outline-primary flex-fill"
+      >Create Event</a
+    >
   </div>
 </section>
 
@@ -23,15 +25,21 @@
 
               <p class="card-text text-muted">{{ event.location }} • {{ event.startDate }}</p>
 
-              @if (event.availableSeats === 0) {
-                <span class="text-danger fw-bold d-block text-center mt-2"> Sold Out </span>
+              @if (authService.isAuthenticated()) {
+                @if (event.availableSeats === 0) {
+                  <span class="text-danger fw-bold d-block text-center mt-2"> Sold Out </span>
+                } @else {
+                  <a
+                    [routerLink]="['/bookings/create', event.id]"
+                    [queryParams]="{ from: '/' }"
+                    class="btn btn-primary w-100 mt-2"
+                  >
+                    Book Now
+                  </a>
+                }
               } @else {
-                <a
-                  [routerLink]="['/bookings/create', event.id]"
-                  [queryParams]="{ from: '/events' }"
-                  class="btn btn-primary w-100 mt-2"
-                >
-                  Book Now
+                <a [routerLink]="['/events', event.id]" class="btn btn-outline-primary w-100 mt-2">
+                  View Details
                 </a>
               }
             </div>
