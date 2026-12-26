@@ -20,7 +20,7 @@ export class BookingService {
   }
 
   createBooking(eventId: string, request: BookingRequest): Observable<Booking> {
-    return this.http.post<Booking>(`${this.apiUrl}/${eventId}`, request);
+    return this.http.post<Booking>(`${this.apiUrl}/create/${eventId}`, request);
   }
 
   getBookingById(id: Signal<string | undefined>) {

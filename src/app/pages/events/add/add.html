@@ -1,147 +1,157 @@
-<div class="d-flex justify-content-center align-items-center min-vh-100">
-  <div class="w-100 mb-3">
-    <a routerLink="/events" class="btn btn-outline-secondary back-button">&larr Back</a>
-  </div>
+@if (authService.isAuthenticated()) {
+  <div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="w-100 mb-3">
+      <a routerLink="/events" class="btn btn-outline-secondary back-button">&larr Back</a>
+    </div>
 
-  <!--в момента след успешно добавяне директно навигираш към /events, така че съобщението няма да остане видимо в този компонент.
+    <!--в момента след успешно добавяне директно навигираш към /events, така че съобщението няма да остане видимо в този компонент.
   -->
-  <div class="form-wrapper">
-    @if (successMessage()) {
-      <div class="alert alert-success alert-dismissible fade show custom-alert" role="alert">
-        {{ successMessage() }}
-        <button
-          type="button"
-          class="btn-close"
-          (click)="successMessage.set('')"
-          data-bs-dismiss="alert"
-          aria-label="Close"
-        ></button>
-      </div>
-    }
-    <h2>Add New Event</h2>
-    <form [formRoot]="eventForm">
-      <div class="mb-3">
-        <label for="name" class="form-label">Event Name</label>
-        <input type="text" id="name" [formField]="eventForm.name" class="form-control" />
-
-        @if (eventForm.name().invalid() && eventForm.name().touched()) {
-          <div class="text-danger">Event name is required.</div>
-        }
-
-        @if (errors()['name']) {
-          <div class="text-danger">{{ errors()['name'] }}</div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label for="description" class="form-label">Description</label>
-        <textarea
-          id="description"
-          class="form-control"
-          [formField]="eventForm.description"
-        ></textarea>
-
-        @if (errors()['description']) {
-          <div class="text-danger">{{ errors()['description'] }}</div>
-        }
-        <button
-          type="button"
-          id="generateBtn"
-          class="btn btn-info mt-2"
-          (click)="generateDescription()"
-          [disabled]="!eventRequest().name.trim() || isGeneratingDescription()"
-        >
-          {{ isGeneratingDescription() ? 'Generating...' : 'Generate Description' }}
-        </button>
-      </div>
-
-      <div class="mb-3">
-        <label for="startDate" class="form-label">Start Date</label>
-        <input
-          type="datetime-local"
-          id="startDate"
-          class="form-control"
-          [formField]="eventForm.startDate"
-        />
-        @if (errors()['startDate']) {
-          <div class="text-danger">{{ errors()['startDate'] }}</div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label for="endDate" class="form-label">End Date</label>
-        <input
-          type="datetime-local"
-          id="endDate"
-          class="form-control"
-          [formField]="eventForm.endDate"
-        />
-
-        @if (errors()['endDate']) {
-          <div class="text-danger">{{ errors()['endDate'] }}</div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label for="venue" class="form-label">Venue</label>
-        <input type="text" id="venue" [formField]="eventForm.venue" class="form-control" />
-
-        @if (errors()['venue']) {
-          <div class="text-danger">{{ errors()['venue'] }}</div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label for="location" class="form-label">Location</label>
-        <input type="text" id="location" [formField]="eventForm.location" class="form-control" />
-
-        @if (errors()['location']) {
-          <div class="text-danger">{{ errors()['location'] }}</div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label for="price" class="form-label">Price (lv)</label>
-        <input
-          type="number"
-          id="price"
-          class="form-control"
-          step="0.01"
-          [formField]="eventForm.price"
-        />
-
-        @if (errors()['price']) {
-          <div class="text-danger">{{ errors()['price'] }}</div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label for="totalSeats" class="form-label">Total Seats</label>
-        <input
-          type="number"
-          id="totalSeats"
-          [formField]="eventForm.totalSeats"
-          class="form-control"
-        />
-
-        @if (errors()['totalSeats']) {
-          <div class="text-danger">{{ errors()['totalSeats'] }}</div>
-        }
-      </div>
-
-      @if (errorMessage()) {
-        <div class="alert alert-danger">
-          {{ errorMessage() }}
+    <div class="form-wrapper">
+      @if (successMessage()) {
+        <div class="alert alert-success alert-dismissible fade show custom-alert" role="alert">
+          {{ successMessage() }}
+          <button
+            type="button"
+            class="btn-close"
+            (click)="successMessage.set('')"
+            data-bs-dismiss="alert"
+            aria-label="Close"
+          ></button>
         </div>
       }
+      <h2>Add New Event</h2>
+      <form [formRoot]="eventForm">
+        <div class="mb-3">
+          <label for="name" class="form-label">Event Name</label>
+          <input type="text" id="name" [formField]="eventForm.name" class="form-control" />
 
-      <div class="d-flex justify-content-between">
-        <a routerLink="/events" class="btn btn-outline-secondary"> &larr; Back </a>
+          @if (eventForm.name().invalid() && eventForm.name().touched()) {
+            <div class="text-danger">Event name is required.</div>
+          }
 
-        <button type="submit" class="btn btn-success" [disabled]="eventForm().submitting()">
-          {{ eventForm().submitting() ? 'Adding...' : 'Add Event' }}
-        </button>
-      </div>
-    </form>
+          @if (errors()['name']) {
+            <div class="text-danger">{{ errors()['name'] }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            id="description"
+            class="form-control"
+            [formField]="eventForm.description"
+          ></textarea>
+
+          @if (errors()['description']) {
+            <div class="text-danger">{{ errors()['description'] }}</div>
+          }
+          <button
+            type="button"
+            id="generateBtn"
+            class="btn btn-info mt-2"
+            (click)="generateDescription()"
+            [disabled]="!eventRequest().name.trim() || isGeneratingDescription()"
+          >
+            {{ isGeneratingDescription() ? 'Generating...' : 'Generate Description' }}
+          </button>
+        </div>
+
+        <div class="mb-3">
+          <label for="startDate" class="form-label">Start Date</label>
+          <input
+            type="datetime-local"
+            id="startDate"
+            class="form-control"
+            [formField]="eventForm.startDate"
+          />
+          @if (errors()['startDate']) {
+            <div class="text-danger">{{ errors()['startDate'] }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="endDate" class="form-label">End Date</label>
+          <input
+            type="datetime-local"
+            id="endDate"
+            class="form-control"
+            [formField]="eventForm.endDate"
+          />
+
+          @if (errors()['endDate']) {
+            <div class="text-danger">{{ errors()['endDate'] }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="venue" class="form-label">Venue</label>
+          <input type="text" id="venue" [formField]="eventForm.venue" class="form-control" />
+
+          @if (errors()['venue']) {
+            <div class="text-danger">{{ errors()['venue'] }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input type="text" id="location" [formField]="eventForm.location" class="form-control" />
+
+          @if (errors()['location']) {
+            <div class="text-danger">{{ errors()['location'] }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="price" class="form-label">Price (lv)</label>
+          <input
+            type="number"
+            id="price"
+            class="form-control"
+            step="0.01"
+            [formField]="eventForm.price"
+          />
+
+          @if (errors()['price']) {
+            <div class="text-danger">{{ errors()['price'] }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="totalSeats" class="form-label">Total Seats</label>
+          <input
+            type="number"
+            id="totalSeats"
+            [formField]="eventForm.totalSeats"
+            class="form-control"
+          />
+
+          @if (errors()['totalSeats']) {
+            <div class="text-danger">{{ errors()['totalSeats'] }}</div>
+          }
+        </div>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <div class="d-flex justify-content-between">
+          <a routerLink="/events" class="btn btn-outline-secondary"> &larr; Back </a>
+
+          <button type="submit" class="btn btn-success" [disabled]="eventForm().submitting()">
+            {{ eventForm().submitting() ? 'Adding...' : 'Add Event' }}
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
+} @else {
+  <div class="container text-center mt-5">
+    <div class="alert alert-warning">You must be logged in to create an event.</div>
+
+    <a routerLink="/login" class="btn btn-success"> Login </a>
+
+    <a routerLink="/events" class="btn btn-outline-secondary ms-2"> Browse Events </a>
+  </div>
+}
