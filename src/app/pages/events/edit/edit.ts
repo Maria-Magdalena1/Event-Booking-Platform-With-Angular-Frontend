@@ -116,6 +116,4 @@ export class Edit {
       this.errorMessage.set('Invalid event ID.');
     }
   }
-
-  protected readonly console = console;
 }
