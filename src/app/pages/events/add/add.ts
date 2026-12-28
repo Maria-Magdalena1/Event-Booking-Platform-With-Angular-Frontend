@@ -60,7 +60,9 @@ export class Add {
             const response = await firstValueFrom(this.eventService.addEvent(newEvent));
             console.log('Event added successfully!', response);
 
-            await this.router.navigate(['/events']);
+            await this.router.navigate(['/events'], {
+              state: { successMessage: 'Event created successfully!' },
+            });
 
             return undefined;
           } catch (error) {
