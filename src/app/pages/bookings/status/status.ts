@@ -1,8 +1,9 @@
-import { Component, OnInit, signal, inject, computed } from '@angular/core';
+import { Component, OnInit, signal, inject, computed, effect } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { BookingService } from '../../../services/booking.service';
-import { BookingConfirmation } from '../../../models/booking/booking-confirmation';
+import { BookingConfirmationResponse } from '../../../models/booking/booking-confirmation-response';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-status',
@@ -17,11 +18,10 @@ export class Status implements OnInit {
 
   private bookingId = signal<string | undefined>(undefined);
 
-  bookingResource = this.bookingService.getBookingConfirmation(this.bookingId);
-
-  booking = computed<BookingConfirmation | null>(
-    () => this.bookingResource.value()?.booking ?? null,
+  bookingResource = this.bookingService.getBookingConfirmation<BookingConfirmationResponse>(
+    this.bookingId,
   );
+  booking = computed(() => this.bookingResource.value() ?? null);
 
   message = computed(() => this.bookingResource.value()?.message ?? '');
 
@@ -40,10 +40,55 @@ export class Status implements OnInit {
   });
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('bookingId');
 
     if (id) {
       this.bookingId.set(id);
     }
+  }
+
+  async downloadQRCode(): Promise<void> {
+    const bookingId = this.bookingId();
+
+    if (!bookingId) {
+      console.error('Booking ID is missing.');
+      return;
+    }
+
+    try {
+      const blob = await firstValueFrom(this.bookingService.downloadQRCode(bookingId));
+
+      this.downloadFile(blob, 'booking.png');
+    } catch (error) {
+      console.error('Could not download QR code:', error);
+    }
+  }
+
+  async downloadPdf(): Promise<void> {
+    const fileName = this.pdfFileName();
+
+    if (!fileName) {
+      console.error('PDF file name is missing.');
+      return;
+    }
+
+    try {
+      const blob = await firstValueFrom(this.bookingService.downloadBookingPdf(fileName));
+      this.downloadFile(blob, fileName);
+    } catch (error) {
+      console.error('Could not download booking PDF:', error);
+    }
+  }
+
+  private downloadFile(blob: Blob, fileName: string): void {
+    const url = window.URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    link.remove();
+
+    setTimeout(() => window.URL.revokeObjectURL(url), 1000);
   }
 }
