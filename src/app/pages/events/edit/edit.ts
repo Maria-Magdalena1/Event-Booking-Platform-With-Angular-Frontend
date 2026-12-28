@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
-import { form, FormField, FormRoot, min } from '@angular/forms/signals';
+import { form, FormField, FormRoot, min, required } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -39,6 +39,13 @@ export class Edit {
   eventForm = form(
     this.eventRequest,
     (path) => {
+      required(path.name);
+      required(path.description);
+      required(path.venue);
+      required(path.location);
+      required(path.startDate);
+      required(path.endDate);
+
       min(path.price, 0);
     },
     {
