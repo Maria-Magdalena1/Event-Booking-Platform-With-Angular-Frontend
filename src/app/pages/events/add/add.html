@@ -1,7 +1,7 @@
 @if (authService.isAuthenticated()) {
-  <div class="d-flex justify-content-center align-items-center min-vh-100">
+  <div class="add-event-page d-flex flex-column align-items-center min-vh-100">
     <div class="w-100 mb-3">
-      <a routerLink="/events" class="btn btn-outline-secondary back-button">&larr Back</a>
+      <a routerLink="/events" class="btn btn-outline-secondary back-button">&larr; Back</a>
     </div>
 
     <!--в момента след успешно добавяне директно навигираш към /events, така че съобщението няма да остане видимо в този компонент.
@@ -136,9 +136,7 @@
           </div>
         }
 
-        <div class="d-flex justify-content-between">
-          <a routerLink="/events" class="btn btn-outline-secondary"> &larr; Back </a>
-
+        <div class="back-navigation">
           <button type="submit" class="btn btn-success" [disabled]="eventForm().submitting()">
             {{ eventForm().submitting() ? 'Adding...' : 'Add Event' }}
           </button>
