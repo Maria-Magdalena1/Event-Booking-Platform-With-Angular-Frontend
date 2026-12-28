@@ -8,32 +8,32 @@
       <h2 class="card-title text-center">{{ message() }}</h2>
       <div class="booking-info mt-3">
         <p>
-          <strong>Event:</strong> <span>{{ currentBooking.event.name }}</span>
+          <strong>Event:</strong> <span>{{ currentBooking.eventName }}</span>
         </p>
         <p>
           <strong>Seats Booked:</strong> <span>{{ currentBooking.seatsBooked }}</span>
         </p>
         <p>
-          <strong>Status:</strong> <span>{{ currentBooking.status.displayName }}</span>
+          <strong>Status:</strong> <span>{{ currentBooking.status }}</span>
         </p>
       </div>
       <a [href]="googleCalendarLink()" target="_blank" rel="noopener noreferrer">
         Add to Google Calendar
       </a>
 
-      @if (pdfFileName()) {
+      @if (currentBooking.pdfFileName) {
         <div>
-          <a [href]="'/api/bookings/download/' + pdfFileName" target="_blank">
+          <a href="#" (click)="downloadPdf(); $event.preventDefault()">
             Download your booking PDF
           </a>
         </div>
       }
 
       @if (currentBooking.qrCodeBase64) {
-        <img [src]="'data:image/png;base64,' + currentBooking.qrCodeBase64" alt="QR Code" />
-        <a [href]="'/api/api/user/bookings/download/' + currentBooking.id" download="booking.png"
-          >Свали QR кода</a
-        >
+        <div class="qr-code-container">
+          <img [src]="'data:image/png;base64,' + currentBooking.qrCodeBase64" alt="QR Code" />
+          <a href="#" (click)="downloadQRCode(); $event.preventDefault()"> Download QR Code </a>
+        </div>
       }
     } @else {
       <p class="text-center">Booking not found.</p>
