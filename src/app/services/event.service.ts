@@ -15,7 +15,7 @@ export class EventService {
   private http = inject(HttpClient);
 
   addEvent(event: CreateEvent): Observable<Event> {
-    return this.http.post<Event>(`${this.apiUrl}/add-event`, event);
+    return this.http.post<Event>(`${this.apiUrl}/add`, event);
   }
 
   //isAdmin = computed(() => this.user()?.role === 'ADMIN');
@@ -46,11 +46,11 @@ export class EventService {
   }
 
   getEventForEdit<T>(id: string) {
-    return this.http.get<T>(`${this.apiUrl}/${id}/event-edit`);
+    return this.http.get<T>(`${this.apiUrl}/${id}/edit`);
   }
   //id name description,startdate,enddate,venue,location,price,totalseats,availableseats
   updateEvent(id: string, event: UpdateEventRequest): Observable<{ message: string }> {
-    return this.http.put<{ message: string }>(`${this.apiUrl}/${id}/event-edit`, event);
+    return this.http.put<{ message: string }>(`${this.apiUrl}/${id}/edit`, event);
   }
 
   deleteEvent(id: string): Observable<void> {

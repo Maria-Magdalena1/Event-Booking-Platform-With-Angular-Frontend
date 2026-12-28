@@ -11,11 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/events/show-all/show-all').then((m) => m.ShowAll),
   },
   {
-    path: 'events/add-event',
+    path: 'events/add',
     loadComponent: () => import('./pages/events/add/add').then((m) => m.Add),
   },
   {
-    path: 'events/:id/event-edit',
+    path: 'events/:id/edit',
     loadComponent: () => import('./pages/events/edit/edit').then((m) => m.Edit),
   },
   {
