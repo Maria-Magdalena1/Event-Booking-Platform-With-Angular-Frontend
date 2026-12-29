@@ -1,10 +1,9 @@
 import { Component, OnInit, signal, inject, computed } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { Booking } from '../../../models/booking/booking';
 import { BookingService } from '../../../services/booking.service';
-
+import { Confirm } from '../../../models/booking/confirm';
 @Component({
   selector: 'app-confirmation',
   standalone: true,
@@ -14,19 +13,21 @@ import { BookingService } from '../../../services/booking.service';
 })
 export class Confirmation implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
   private bookingService = inject(BookingService);
 
   private bookingId = signal<string | undefined>(undefined);
 
-  bookingResource = this.bookingService.getBookingById(this.bookingId);
+  bookingResource = this.bookingService.getBookingConfirmation<Confirm>(this.bookingId);
 
-  booking = computed<Booking | null>(() => this.bookingResource.value() ?? null);
+  booking = computed<Confirm | null>(() => this.bookingResource.value() ?? null);
 
   errorMessage = signal('');
   isProcessing = signal(false);
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('bookingId');
 
     if (id) {
       this.bookingId.set(id);
@@ -47,12 +48,13 @@ export class Confirmation implements OnInit {
     this.errorMessage.set('');
     this.isProcessing.set(true);
     try {
-      const updatedBooking =
-        action === 'confirm'
-          ? await firstValueFrom(this.bookingService.confirmBooking(this.bookingId()!))
-          : await firstValueFrom(this.bookingService.cancelBooking(this.bookingId()!));
+      if (action === 'confirm') {
+        await firstValueFrom(this.bookingService.confirmBooking(this.bookingId()!));
+      } else {
+        await firstValueFrom(this.bookingService.cancelBooking(this.bookingId()!));
+      }
 
-      this.bookingResource.update(() => updatedBooking);
+      await this.router.navigate(['/bookings/status', this.bookingId()]);
     } catch (error) {
       console.error(`Could not ${action} booking:`, error);
 

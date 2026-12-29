@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
-import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
+import { form, FormField, FormRoot, min, required } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -56,9 +56,19 @@ export class Edit {
 
           const updatedEvent = field().value();
 
+          const request = {
+            ...updatedEvent,
+            name: updatedEvent.name || null,
+            description: updatedEvent.description || null,
+            venue: updatedEvent.venue || null,
+            location: updatedEvent.location || null,
+            startDate: updatedEvent.startDate || null,
+            endDate: updatedEvent.endDate || null,
+          };
+
           try {
             const response = await firstValueFrom(
-              this.eventService.updateEvent(this.eventId()!, updatedEvent),
+              this.eventService.updateEvent(this.eventId()!, request),
             );
 
             console.log('Event updated successfully!', response);
@@ -97,7 +107,7 @@ export class Edit {
       if (loadedEvent) {
         const eventData: EditEvent = {
           name: loadedEvent.name,
-          description: loadedEvent.description,
+          description: loadedEvent.description ?? '',
           venue: loadedEvent.venue,
           location: loadedEvent.location,
           price: loadedEvent.price,

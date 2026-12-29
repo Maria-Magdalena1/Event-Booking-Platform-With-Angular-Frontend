@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { CreateEvent } from '../../../models/event/create-event';
 import { EventService } from '../../../services/event.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-add',
@@ -33,6 +34,7 @@ export class Add {
   isGeneratingDescription = signal(false);
 
   private router = inject(Router);
+  authService = inject(AuthService);
   private eventService = inject(EventService);
 
   eventForm = form(
@@ -58,7 +60,9 @@ export class Add {
             const response = await firstValueFrom(this.eventService.addEvent(newEvent));
             console.log('Event added successfully!', response);
 
-            await this.router.navigate(['/events']);
+            await this.router.navigate(['/events'], {
+              state: { successMessage: 'Event created successfully!' },
+            });
 
             return undefined;
           } catch (error) {

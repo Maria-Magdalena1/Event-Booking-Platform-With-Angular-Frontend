@@ -47,14 +47,6 @@ export class Profile {
   }
 
   logout(): void {
-    this.authService.logout().subscribe({
-      next: () => {
-        //  /
-        this.router.navigate(['/login']);
-      },
-      error: (error) => {
-        console.error('Logout failed.', error);
-      },
-    });
+    this.authService.logout();
   }
 }

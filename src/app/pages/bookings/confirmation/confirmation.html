@@ -9,14 +9,14 @@
 
       <p class="text-center">
         You booked <strong>{{ currentBooking.seatsBooked }}</strong> seats for
-        <strong>{{ currentBooking.event.name }}</strong
+        <strong>{{ currentBooking.eventName }}</strong
         >.
       </p>
       <p class="text-center text-muted">
-        Status: <span>{{ currentBooking.status.displayName }}</span>
+        Status: <span>{{ currentBooking.status }}</span>
       </p>
 
-      @if (currentBooking.status.name === 'PENDING') {
+      @if (currentBooking.status === 'PENDING') {
         <div class="d-flex justify-content-center gap-3 mt-4">
           <button type="button" class="btn btn-success" (click)="confirmBooking()">
             Confirm Booking

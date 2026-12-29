@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventService } from '../../services/event.service';
 import { HomeEvent } from '../../models/event/home-event';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-home',
@@ -11,24 +12,7 @@ import { HomeEvent } from '../../models/event/home-event';
   styleUrl: './home.css',
 })
 export class Home {
-  //events = signal<HomeEvent[]>([]);
-
   private eventService = inject(EventService);
-
+  authService = inject(AuthService);
   eventsResource = this.eventService.getAllEvents<HomeEvent>();
-
-  //constructor() {
-  //  this.loadEvents();
-  //}
-
-  //loadEvents() {
-  //  this.eventService.getAllEvents<HomeEvent>().subscribe({
-  //  next: (events) => {
-  //  this.events.set(events);
-  // },
-  //error: (error) => {
-  //   console.error('Error loading events: ', error);
-  // },
-  //  });
-  //}
 }

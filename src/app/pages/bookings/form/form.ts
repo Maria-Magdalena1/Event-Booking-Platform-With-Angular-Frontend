@@ -79,7 +79,7 @@ export class Form implements OnInit {
 
             console.log('Booking created successfully!', booking);
 
-            await this.router.navigate(['/bookings', booking.id]);
+            await this.router.navigate(['/bookings/confirm', booking.id]);
 
             return undefined;
           } catch (error) {
