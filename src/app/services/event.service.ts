@@ -29,7 +29,6 @@ export class EventService {
     return httpResource<CreatedEventsProfile[]>(() => `${this.apiUrl}/my-events`);
   }
 
-  //pak vsichko
   getEventById<T>(id: Signal<string | undefined>) {
     return httpResource<T>(() => {
       const eventId = id();
@@ -38,17 +37,6 @@ export class EventService {
     });
   }
 
-  //tuk shte ni trqbva event s vsichko
-  //id name description,startdate,enddate,venue,location,price,totalseats,availableseats
-  //creator,canbook,caneditdelete
-  createEvent(event: Event): Observable<Event> {
-    return this.http.post<Event>(this.apiUrl, event);
-  }
-
-  getEventForEdit<T>(id: string) {
-    return this.http.get<T>(`${this.apiUrl}/${id}/edit`);
-  }
-  //id name description,startdate,enddate,venue,location,price,totalseats,availableseats
   updateEvent(id: string, event: UpdateEventRequest): Observable<{ message: string }> {
     return this.http.put<{ message: string }>(`${this.apiUrl}/${id}/edit`, event);
   }
@@ -57,17 +45,7 @@ export class EventService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  //generateDescription(title: string): Observable<{ description: string }> {
-  //  return this.http.get<{ description: string }>(`${this.apiUrl}/description`, {
-  //    params: { title },
-  //  });
-  //}
-
   generateDescription(title: string): Observable<{ description: string }> {
     return this.http.get<{ description: string }>('/ai/description', { params: { title } });
   }
-
-  //generateDescription(title: string): Observable<{ description: string }> {
-  //     return this.http.post<{ description: string }>(`${this.apiUrl}/description`, { title });
-  //   }
 }
