@@ -17,23 +17,25 @@
           <strong>Status:</strong> <span>{{ currentBooking.status }}</span>
         </p>
       </div>
-      <a [href]="googleCalendarLink()" target="_blank" rel="noopener noreferrer">
-        Add to Google Calendar
-      </a>
+      @if (currentBooking.status === 'CONFIRMED') {
+        <a [href]="googleCalendarLink()" target="_blank" rel="noopener noreferrer">
+          Add to Google Calendar
+        </a>
 
-      @if (currentBooking.pdfFileName) {
-        <div>
-          <a href="#" (click)="downloadPdf(); $event.preventDefault()">
-            Download your booking PDF
-          </a>
-        </div>
-      }
+        @if (currentBooking.pdfFileName) {
+          <div>
+            <a href="#" (click)="downloadPdf(); $event.preventDefault()">
+              Download your booking PDF
+            </a>
+          </div>
+        }
 
-      @if (currentBooking.qrCodeBase64) {
-        <div class="qr-code-container">
-          <img [src]="'data:image/png;base64,' + currentBooking.qrCodeBase64" alt="QR Code" />
-          <a href="#" (click)="downloadQRCode(); $event.preventDefault()"> Download QR Code </a>
-        </div>
+        @if (currentBooking.qrCodeBase64) {
+          <div class="qr-code-container">
+            <img [src]="'data:image/png;base64,' + currentBooking.qrCodeBase64" alt="QR Code" />
+            <a href="#" (click)="downloadQRCode(); $event.preventDefault()"> Download QR Code </a>
+          </div>
+        }
       }
     } @else {
       <p class="text-center">Booking not found.</p>
