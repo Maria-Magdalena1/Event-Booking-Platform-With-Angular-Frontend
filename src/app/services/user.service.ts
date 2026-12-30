@@ -1,9 +1,10 @@
-import { inject, Injectable, Signal } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { EditProfileUser } from '../models/user/edit-profile-user';
 
 import { User } from '../models/user/user';
+import { ProfileResponse } from '../models/profile/profile-response';
 
 @Injectable({
   providedIn: 'root',
@@ -14,15 +15,11 @@ export class UserService {
   private http = inject(HttpClient);
 
   getProfile() {
-    return httpResource<User>(() => `${this.apiUrl}/profile`);
-  }
-
-  getAllUsers(isAdmin: Signal<boolean>) {
-    return httpResource<User[]>(() => (isAdmin() ? `${this.apiUrl}/all` : undefined));
+    return httpResource<ProfileResponse>(() => `${this.apiUrl}/profile`);
   }
 
   updateProfile(user: EditProfileUser): Observable<User> {
-    return this.http.put<User>(`${this.apiUrl}/user/profile/edit`, user);
+    return this.http.put<User>(`${this.apiUrl}/profile/edit`, user);
   }
 
   toggleBlockUser(userId: string): Observable<void> {
