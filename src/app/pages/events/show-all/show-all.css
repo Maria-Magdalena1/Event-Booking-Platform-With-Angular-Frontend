@@ -70,16 +70,18 @@
 }
 
 .event-card {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 15px 20px;
   background-color: #fffafc;
 }
 
+.event-card .card-body {
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .event-card .btn-primary {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   background-color: rgba(255, 213, 181, 0.9);
   color: #fff;
   border: none;
