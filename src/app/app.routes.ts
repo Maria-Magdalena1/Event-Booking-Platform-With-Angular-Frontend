@@ -35,7 +35,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
-    path: 'admin/analytics/dashboard',
+    path: 'dashboard',
     loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
   },
   {
