@@ -1,4 +1,4 @@
-import {ProfileEvent} from './profile-event';
+import { ProfileEvent } from './profile-event';
 
 export interface ProfileAllBooking {
   event: ProfileEvent;
