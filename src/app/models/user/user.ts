@@ -4,7 +4,7 @@ export interface User {
   email: string;
   name?: string;
   age?: number;
-  createdAt: string;
+  joinedAt: string;
   role: string;
   active: boolean;
 }

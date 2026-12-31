@@ -1,7 +1,7 @@
 <div class="container mt-5">
   @if (isAdmin()) {
     <div class="d-flex justify-content-end mb-3">
-      <a routerLink="/admin/analytics/dashboard" class="btn btn-primary"> Admin Dashboard </a>
+      <a routerLink="/dashboard" class="btn btn-primary"> Admin Dashboard </a>
     </div>
   }
   <div class="d-flex justify-content-center mb-5">
@@ -26,7 +26,7 @@
 
         <p>
           <strong>Joined:</strong>
-          {{ currentUser.createdAt | date: 'dd MMM yyyy' }}
+          {{ currentUser.joinedAt | date: 'dd MMM yyyy' }}
         </p>
         <p><strong>Role:</strong>{{ currentUser.role }}</p>
       }
@@ -59,11 +59,11 @@
           data-bs-parent="#profileAccordion"
         >
           <div class="accordion-body">
-            @if (allUsersResource.isLoading()) {
+            @if (profileResource.isLoading()) {
               <p>Loading users...</p>
-            } @else if (allUsersResource.error()) {
+            } @else if (profileResource.error()) {
               <p class="text-danger">Could not load users.</p>
-            } @else if ((allUsersResource.value() ?? []).length > 0) {
+            } @else if (allUsers().length > 0) {
               <div class="table-responsive">
                 <table class="table table-striped">
                   <thead>
@@ -76,7 +76,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    @for (u of allUsersResource.value() ?? []; track u.id) {
+                    @for (u of allUsers(); track u.id) {
                       <tr>
                         <td>{{ u.username }}</td>
                         <td>{{ u.email }}</td>
@@ -130,13 +130,13 @@
         data-bs-parent="#profileAccordion"
       >
         <div class="accordion-body">
-          @if (createdEventsResource.isLoading()) {
+          @if (profileResource.isLoading()) {
             <p>Loading events...</p>
-          } @else if (createdEventsResource.error()) {
+          } @else if (profileResource.error()) {
             <p class="text-danger">Could not load your events.</p>
-          } @else if ((createdEventsResource.value() ?? []).length > 0) {
+          } @else if (createdEvents().length > 0) {
             <div class="row row-cols-1 row-cols-md-2 g-4">
-              @for (event of createdEventsResource.value() ?? []; track event.id) {
+              @for (event of createdEvents(); track event.id) {
                 <div class="col">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
@@ -189,13 +189,13 @@
         data-bs-parent="#profileAccordion"
       >
         <div class="accordion-body">
-          @if (bookingsResource.isLoading()) {
+          @if (profileResource.isLoading()) {
             <p>Loading bookings...</p>
-          } @else if (bookingsResource.error()) {
+          } @else if (profileResource.error()) {
             <p class="text-danger">Could not load your bookings.</p>
-          } @else if ((bookingsResource.value() ?? []).length > 0) {
+          } @else if (bookings().length > 0) {
             <div class="row row-cols-1 row-cols-md-2 g-4">
-              @for (booking of bookingsResource.value() ?? []; track booking.id) {
+              @for (booking of bookings(); track booking.bookedOn) {
                 <div class="col">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
@@ -217,14 +217,13 @@
                       <p>
                         <strong>Status:</strong>
                         <span
-                          [class.text-success]="booking.status.name === 'CONFIRMED'"
-                          [class.text-danger]="booking.status.name === 'CANCELLED'"
+                          [class.text-success]="booking.status === 'CONFIRMED'"
+                          [class.text-danger]="booking.status === 'CANCELLED'"
                           [class.text-warning]="
-                            booking.status.name !== 'CONFIRMED' &&
-                            booking.status.name !== 'CANCELLED'
+                            booking.status !== 'CONFIRMED' && booking.status !== 'CANCELLED'
                           "
                         >
-                          {{ booking.status.displayName }}
+                          {{ booking.status }}
                         </span>
                       </p>
                     </div>

@@ -2,7 +2,6 @@ import { inject, Injectable, Signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import { CreatedEventsProfile } from '../models/event/created-events-profile';
 import { CreateEvent } from '../models/event/create-event';
 import { UpdateEventRequest } from '../models/event/update-event-request';
 
@@ -18,15 +17,8 @@ export class EventService {
     return this.http.post<Event>(`${this.apiUrl}/add`, event);
   }
 
-  //isAdmin = computed(() => this.user()?.role === 'ADMIN');
-  //nikude ne go pishem za caneditordelete
   getAllEvents<T>() {
     return httpResource<T[]>(() => this.apiUrl);
-  }
-
-  //events/id
-  getMyCreatedEvents() {
-    return httpResource<CreatedEventsProfile[]>(() => `${this.apiUrl}/my-events`);
   }
 
   getEventById<T>(id: Signal<string | undefined>) {

@@ -16,7 +16,7 @@ import { UserService } from '../../../services/user.service';
 })
 export class EditProfile {
   user = computed<EditProfileUser | null>(() => {
-    const currentUser = this.profileResource.value();
+    const currentUser = this.profileResource.value()?.user;
 
     if (!currentUser) {
       return null;
