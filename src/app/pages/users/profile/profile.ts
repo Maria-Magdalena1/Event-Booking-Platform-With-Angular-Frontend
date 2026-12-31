@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
 import { User } from '../../../models/user/user';
@@ -16,10 +16,7 @@ import { AuthService } from '../../../services/auth.service';
 })
 export class Profile {
   private userService = inject(UserService);
-  //private eventService = inject(EventService);
-  //private bookingService = inject(BookingService);
   private authService = inject(AuthService);
-  private router = inject(Router);
 
   profileResource = this.userService.getProfile();
   user = computed(() => this.profileResource.value()?.user ?? null);
