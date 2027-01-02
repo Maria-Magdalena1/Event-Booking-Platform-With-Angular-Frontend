@@ -4,8 +4,6 @@
       <a routerLink="/events" class="btn btn-outline-secondary back-button">&larr; Back</a>
     </div>
 
-    <!--в момента след успешно добавяне директно навигираш към /events, така че съобщението няма да остане видимо в този компонент.
-  -->
     <div class="form-wrapper">
       @if (successMessage()) {
         <div class="alert alert-success alert-dismissible fade show custom-alert" role="alert">
@@ -102,7 +100,7 @@
         </div>
 
         <div class="mb-3">
-          <label for="price" class="form-label">Price (lv)</label>
+          <label for="price" class="form-label">Price (€)</label>
           <input
             type="number"
             id="price"
